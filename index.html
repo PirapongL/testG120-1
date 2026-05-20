@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบ: พื้นฐานการ Commissioning Siemens G120</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,sans-serif;background:#f5f5f5;min-height:100vh;padding:2rem 1rem}
+  .quiz-wrap{max-width:680px;margin:0 auto}
+  .quiz-header{background:linear-gradient(135deg,#1a237e,#283593);border-radius:12px;padding:1.5rem 1.75rem;margin-bottom:1.5rem;color:#fff}
+  .quiz-header h1{font-size:18px;font-weight:500;margin-bottom:6px;color:#fff}
+  .quiz-header p{font-size:13px;opacity:.8;line-height:1.5;color:#e8eaf6}
+  .quiz-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border-radius:20px;padding:4px 12px;font-size:12px;margin-bottom:12px;color:#fff}
+  .progress-bar{background:rgba(255,255,255,.2);border-radius:4px;height:4px;margin-top:1rem}
+  .progress-fill{background:#fff;height:4px;border-radius:4px;transition:width .4s}
+  .section{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+  .section h2{font-size:13px;font-weight:500;color:#666;text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem}
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-size:14px;font-weight:500;color:#555;margin-bottom:6px}
+  .field input[type=text]{width:100%;padding:8px 12px;border:1px solid #ccc;border-radius:8px;font-size:14px;background:#fff;color:#222;outline:none;transition:border .2s,box-shadow .2s}
+  .field input:focus{border-color:#3f51b5;box-shadow:0 0 0 3px rgba(63,81,181,.15)}
+  .q-card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:.75rem}
+  .q-num{font-size:11px;font-weight:500;color:#5c6bc0;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+  .q-text{font-size:14px;font-weight:500;color:#222;line-height:1.6;margin-bottom:1rem}
+  .option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #e0e0e0;border-radius:8px;margin-bottom:.5rem;cursor:pointer;transition:all .15s;font-size:13.5px;color:#333;background:#fafafa}
+  .option:hover{border-color:#7986cb;background:#f3f4fc}
+  .option.selected{border-color:#3f51b5;background:#e8eaf6;color:#1a237e}
+  .option.correct{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20}
+  .option.wrong{border-color:#c62828;background:#ffebee;color:#b71c1c}
+  .opt-letter{width:22px;height:22px;border-radius:50%;background:rgba(63,81,181,.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px;color:#3f51b5}
+  .option.selected .opt-letter{background:#3f51b5;color:#fff}
+  .option.correct .opt-letter{background:#2e7d32;color:#fff}
+  .option.wrong .opt-letter{background:#c62828;color:#fff}
+  .btn-submit{width:100%;padding:12px;background:#1a237e;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;transition:all .15s;margin-top:.5rem}
+  .btn-submit:hover{background:#283593}
+  .btn-submit:disabled{opacity:.5;cursor:not-allowed}
+  .step-info{font-size:13px;color:#888;margin-top:.5rem;text-align:right}
+  .result-card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:2rem;text-align:center;display:none}
+  .result-score{font-size:56px;font-weight:500;color:#1a237e;line-height:1}
+  .result-label{font-size:13px;color:#888;margin:.5rem 0 1rem}
+  .result-grade{display:inline-block;padding:6px 20px;border-radius:20px;font-size:14px;font-weight:500;margin-bottom:1.5rem}
+  .grade-a{background:#e8f5e9;color:#1b5e20}
+  .grade-b{background:#e3f2fd;color:#0d47a1}
+  .grade-c{background:#fff8e1;color:#e65100}
+  .grade-d{background:#ffebee;color:#b71c1c}
+  .feedback{background:#f5f5f5;border-radius:8px;padding:1rem;text-align:left;margin-bottom:1rem}
+  .feedback p{font-size:13px;color:#555;line-height:1.6}
+  .btn-retry{padding:10px 28px;background:#1a237e;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer}
+  .btn-retry:hover{background:#283593}
+</style>
+</head>
+<body>
+<div class="quiz-wrap">
+  <div class="quiz-header">
+    <div class="quiz-badge"><i class="ti ti-cpu"></i> Siemens SINAMICS G120</div>
+    <h1>แบบทดสอบ: พื้นฐานการ Commissioning Siemens G120</h1>
+    <p>แบบทดสอบเพื่อทบทวนความรู้พื้นฐานในการ Commissioning Inverter Siemens รุ่น G120</p>
+    <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+  </div>
+
+  <div id="view-form">
+    <div class="section">
+      <h2>ข้อมูลผู้เข้าทดสอบ</h2>
+      <div class="field"><label>ชื่อ-นามสกุล *</label><input type="text" id="f-name" placeholder="กรอกชื่อ-นามสกุล"></div>
+      <div class="field"><label>เบอร์มือถือ *</label><input type="text" id="f-mobile" placeholder="0xx-xxx-xxxx"></div>
+      <div class="field"><label>อีเมล *</label><input type="text" id="f-email" placeholder="example@email.com"></div>
+    </div>
+
+    <div id="q-container"></div>
+    <div class="step-info" id="step-info">ตอบทุกข้อก่อนส่ง</div>
+    <button class="btn-submit" id="btn-submit" onclick="submitQuiz()">ส่งคำตอบ</button>
+  </div>
+
+  <div class="result-card" id="view-result">
+    <div style="font-size:48px;margin-bottom:.5rem">🎓</div>
+    <div class="result-score" id="res-score">0</div>
+    <div class="result-label">จาก 10 คะแนน</div>
+    <div class="result-grade" id="res-grade">-</div>
+    <div class="feedback"><p id="res-feedback"></p></div>
+    <div style="margin-bottom:1rem;font-size:13px;color:#888" id="res-name"></div>
+    <button class="btn-retry" onclick="resetQuiz()">ทำแบบทดสอบใหม่</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q:"1. ในการทำ Quick Commissioning ขั้นตอนใดที่มีความสำคัญสูงสุดเพื่อให้ VSD สามารถคำนวณโมเดลทางไฟฟ้าของมอเตอร์ได้อย่างแม่นยำ?",
+    opts:["การป้อนข้อมูลจาก Motor Nameplate (P0300 - P0311)","การตั้งค่าเวลา Ramp-up และ Ramp-down (P1120, P1121)","การเลือก Macro ที่เหมาะสม","การทำ Factory Reset (P0010 = 30)"],
+    ans:0
+  },
+  {
+    q:"2. หากต้องการสั่งงาน Start/Stop ผ่าน Digital Input และปรับความเร็วด้วย Analog Input 0-10V ควรเลือก Macro เบื้องต้นหมายเลขใดในขั้นตอน Commissioning?",
+    opts:["Macro 1 (BOP-2 Manual)","Macro 12 (Two-wire control)","Macro 17 (Profibus)","Macro 21 (Profinet)"],
+    ans:1
+  },
+  {
+    q:"3. ขั้นตอน 'Motor ID (P1900)' มีความสำคัญอย่างไรหลังจากป้อนข้อมูล Nameplate เสร็จสิ้น?",
+    opts:["เพื่อให้ VSD หมุนมอเตอร์เพื่อหาทิศทางที่ถูกต้อง","เพื่อให้ VSD วัดค่าความต้านทานและความเหนี่ยวนำของมอเตอร์ขณะหยุดนิ่ง","เพื่อลบข้อมูลเดิมที่ค้างอยู่ใน VSD","เพื่อตั้งค่าการสื่อสารกับ PLC อัตโนมัติ"],
+    ans:1
+  },
+  {
+    q:"4. หากมอเตอร์เริ่มหมุนแล้วเกิดเสียงสั่นสะเทือนรุนแรงหรือกินกระแสสูงเกินปกติทันทีที่ Start (โดยที่โหลดปกติ) วิศวกรควรตรวจสอบสิ่งใดเป็นอันดับแรกใน Parameter?",
+    opts:["การเลือกชนิดของการควบคุม (P1300) ว่าเป็น V/f หรือ Vector Control","สายสัญญาณ Communication ว่าหลุดหรือไม่","พัดลมระบายความร้อนของ Inverter","หน้าจอ BOP-2 ว่าเสียหรือไม่"],
+    ans:0
+  },
+  {
+    q:"5. Parameter P1120 และ P1121 ใน Siemens G120 ทำหน้าที่ควบคุมสิ่งใด?",
+    opts:["กระแสสูงสุดและแรงดันสูงสุด","ความถี่สูงสุดและความถี่ต่ำสุด","อัตราเร่ง (Ramp-up) และอัตราหน่วง (Ramp-down) ของความเร็ว","PID Gain สำหรับ Closed-loop control"],
+    ans:2
+  },
+  {
+    q:"6. ในการต่อสายสัญญาณ Analog Input 0-10V ที่ Terminal ของ Power Module หรือ Control Unit ข้อใดคือสิ่งที่ต้องระวังสูงสุด?",
+    opts:["ความยาวของสายสัญญาณต้องไม่เกิน 1 เมตร","ต้องใช้สายไฟขนาด 2.5 sq.mm เท่านั้น","ตำแหน่งของ DIP Switch (V/I) ต้องตรงกับประเภทสัญญาณ","ต้องต่อผ่าน Relay เสมอเพื่อป้องกันสัญญาณรบกวน"],
+    ans:2
+  },
+  {
+    q:"7. หากหน้าจอ BOP-2 แสดง Fault รหัส F0001 (Overcurrent) ขั้นตอนแรกในการแก้ปัญหาเชิงตรรกะคืออะไร?",
+    opts:["เปลี่ยน Inverter ตัวใหม่ทันที","ตรวจสอบโหลดทางกลและเช็คว่ามีไฟฟ้าลัดวงจรที่ปลายสายมอเตอร์หรือไม่","ปรับพารามิเตอร์กระแสให้สูงขึ้นเป็น 2 เท่า","กด Reset ถี่ๆ จนกว่าจะหาย"],
+    ans:1
+  },
+  {
+    q:"8. เมื่อต้องการ Reset พารามิเตอร์ทั้งหมดกลับไปเป็นค่าเริ่มต้นจากโรงงาน (Factory Reset) ต้องตั้งค่า P0010 เป็นค่าใดก่อน?",
+    opts:["P0010 = 0 (Ready)","P0010 = 1 (Quick Commissioning)","P0010 = 30 (Factory Setting)","P0010 = 99 (Expert Mode)"],
+    ans:2
+  },
+  {
+    q:"9. การประยุกต์ใช้ Digital Output (Relay) ใน G120 นิยมตั้งค่าเพื่อแจ้งสถานะใดมากที่สุดในระบบความปลอดภัย?",
+    opts:["สถานะ 'Ready to Run'","สถานะ 'Fault Active' เพื่อไปตัดวงจร Control ภายนอก","สถานะ 'Motor Running'","ความเร็วรอบปัจจุบันของมอเตอร์"],
+    ans:1
+  },
+  {
+    q:"10. ในซอฟต์แวร์ Startdrive หรือ Starter การใช้ฟังก์ชัน 'Control Panel' มีประโยชน์อย่างไรต่อวิศวกรหน้างาน?",
+    opts:["ใช้สำหรับวาดวงจรไฟฟ้าของระบบ","ใช้ดาวน์โหลด Manual ของ Inverter","ใช้ทดสอบการหมุนมอเตอร์ผ่านคอมพิวเตอร์ก่อนต่อระบบควบคุมจริง","ใช้อัพเดท Windows ให้กับคอมพิวเตอร์"],
+    ans:2
+  }
+];
+
+const letters = ['A','B','C','D'];
+let userAnswers = new Array(10).fill(-1);
+
+function buildQuestions(){
+  const c = document.getElementById('q-container');
+  c.innerHTML = '';
+  questions.forEach((q,qi)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `<div class="q-num">ข้อ ${qi+1} · 1 คะแนน</div><div class="q-text">${q.q}</div>`;
+    q.opts.forEach((opt,oi)=>{
+      const div = document.createElement('div');
+      div.className = 'option';
+      div.id = `opt-${qi}-${oi}`;
+      div.innerHTML = `<span class="opt-letter">${letters[oi]}</span><span>${opt}</span>`;
+      div.onclick = ()=>selectOption(qi,oi);
+      card.appendChild(div);
+    });
+    c.appendChild(card);
+  });
+  updateProgress();
+}
+
+function selectOption(qi,oi){
+  const prev = userAnswers[qi];
+  if(prev !== -1) document.getElementById(`opt-${qi}-${prev}`).classList.remove('selected');
+  userAnswers[qi] = oi;
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  const answered = userAnswers.filter(a=>a!==-1).length;
+  document.getElementById('step-info').textContent = `ตอบแล้ว ${answered}/10 ข้อ`;
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = userAnswers.filter(a=>a!==-1).length;
+  document.getElementById('prog').style.width = (answered/10*100)+'%';
+}
+
+function submitQuiz(){
+  const name = document.getElementById('f-name').value.trim();
+  const mobile = document.getElementById('f-mobile').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  if(!name||!mobile||!email){ alert('กรุณากรอกข้อมูลส่วนตัวให้ครบถ้วน'); return; }
+  const unanswered = userAnswers.filter(a=>a===-1).length;
+  if(unanswered>0){ alert(`กรุณาตอบให้ครบทุกข้อ (ยังขาดอีก ${unanswered} ข้อ)`); return; }
+
+  let score = 0;
+  questions.forEach((q,qi)=>{
+    const correct = q.ans;
+    const chosen = userAnswers[qi];
+    q.opts.forEach((_,oi)=>{
+      const el = document.getElementById(`opt-${qi}-${oi}`);
+      el.classList.remove('selected');
+      if(oi===correct) el.classList.add('correct');
+      else if(oi===chosen && chosen!==correct) el.classList.add('wrong');
+    });
+    if(chosen===correct) score++;
+  });
+
+  document.getElementById('prog').style.width='100%';
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-name').textContent = `ผู้เข้าทดสอบ: ${name} | ${mobile} | ${email}`;
+
+  let grade,cls,fb;
+  if(score>=9){grade='ระดับ A (ดีเยี่ยม)';cls='grade-a';fb='ยอดเยี่ยม! คุณมีความเข้าใจในการ Commissioning Siemens G120 ในระดับสูงมาก พร้อมปฏิบัติงานจริงได้อย่างมั่นใจ'}
+  else if(score>=7){grade='ระดับ B (ดี)';cls='grade-b';fb='ผ่านดี! มีความรู้พื้นฐานที่แข็งแกร่ง ควรทบทวนหัวข้อที่ตอบผิดเพิ่มเติมก่อนลงหน้างาน'}
+  else if(score>=5){grade='ระดับ C (พอใช้)';cls='grade-c';fb='ผ่านในระดับพอใช้ ควรศึกษาเพิ่มเติมเกี่ยวกับ Parameter Setting และ Troubleshooting ให้ลึกขึ้น'}
+  else{grade='ระดับ D (ควรปรับปรุง)';cls='grade-d';fb='ยังต้องพัฒนาเพิ่มเติม ควรอ่าน Manual และฝึกปฏิบัติกับอุปกรณ์จริงเพิ่มเติมก่อนทำแบบทดสอบใหม่'}
+
+  const gradeEl = document.getElementById('res-grade');
+  gradeEl.textContent = grade;
+  gradeEl.className = 'result-grade '+cls;
+  document.getElementById('res-feedback').textContent = fb;
+  document.getElementById('view-result').style.display='block';
+  document.getElementById('view-result').scrollIntoView({behavior:'smooth'});
+}
+
+function resetQuiz(){
+  userAnswers = new Array(10).fill(-1);
+  document.getElementById('f-name').value='';
+  document.getElementById('f-mobile').value='';
+  document.getElementById('f-email').value='';
+  document.getElementById('view-result').style.display='none';
+  document.getElementById('step-info').textContent='ตอบทุกข้อก่อนส่ง';
+  buildQuestions();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildQuestions();
+</script>
+</body>
+</html>
